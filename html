@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #82dfe9;
+      font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+      background: #f1eb7c;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 100%;
+      height: 40px;
+      font-size: 18px;
+      margin-bottom: 10px;
+      text-align: right;
+      box-shadow: black;
+    }
+
+    button {
+      width: 50px;
+      height: 50px;
+      font-size: 18px;
+      margin: 5px;
+      cursor: pointer;
+      background-color: rgb(121, 121, 247);
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <input type="text" id="result" disabled>
+
+  <div>
+    <button onclick="append('7')">7</button>
+    <button onclick="append('8')">8</button>
+    <button onclick="append('9')">9</button>
+    <button onclick="append('/')">/</button>
+  </div>
+
+  <div>
+    <button onclick="append('4')">4</button>
+    <button onclick="append('5')">5</button>
+    <button onclick="append('6')">6</button>
+    <button onclick="append('*')">*</button>
+  </div>
+
+  <div>
+    <button onclick="append('1')">1</button>
+    <button onclick="append('2')">2</button>
+    <button onclick="append('3')">3</button>
+    <button onclick="append('-')">-</button>
+  </div>
+
+  <div>
+    <button onclick="append('0')">0</button>
+    <button onclick="clearResult()">C</button>
+    <button onclick="calculate()">=</button>
+    <button onclick="append('+')">+</button>
+  </div>
+</div>
+
+
+<script>
+  let firstNumber = "";
+  let operator = "";
+  let secondNumber = "";
+
+  function append(value) {
+    // If value is a number
+    if (!isNaN(value)) {
+      if (operator === "") {
+        firstNumber += value;
+        document.getElementById("result").value = firstNumber;
+      } else {
+        secondNumber += value;
+        document.getElementById("result").value = secondNumber;
+      }
+    } 
+    // If value is an operator
+    else {
+      operator = value;
+    }
+  }
+
+  function clearResult() {
+    firstNumber = "";
+    operator = "";
+    secondNumber = "";
+    document.getElementById("result").value = "";
+  }
+
+  function calculate() {
+    let result = 0;
+
+    let num1 = Number(firstNumber);
+    let num2 = Number(secondNumber);
+
+    if (operator === "+") {
+      result = num1 + num2;
+    } else if (operator === "-") {
+      result = num1 - num2;
+    } else if (operator === "*") {
+      result = num1 * num2;
+    } else if (operator === "/") {
+      result = num1 / num2;
+    }
+
+    document.getElementById("result").value = result;
+
+    // Reset for next calculation
+    firstNumber = result.toString();
+    operator = "";
+    secondNumber = "";
+  }
+</script>
+</body>
+</html>
